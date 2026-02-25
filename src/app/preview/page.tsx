@@ -284,7 +284,7 @@ export default function Preview() {
           
           <Card variant="warning" onClick={() => console.log('Warning clicked')} disabled>
             <h4 style={{ margin: '0 0 0.5rem 0', color: 'var(--warning)' }}>Disabled Card</h4>
-            <p style={{ margin: '0', fontSize: '0.9rem' }}>This card is disabled and won't respond to clicks.</p>
+            <p style={{ margin: '0', fontSize: '0.9rem' }}>This card is disabled and won&apos;t respond to clicks.</p>
           </Card>
         </div>
 
@@ -504,7 +504,7 @@ export default function Preview() {
           <h2 style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>Section Heading (H2)</h2>
           <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Subsection Heading (H3)</h3>
           <p style={{ marginBottom: '1rem', lineHeight: '1.6' }}>
-            This is regular paragraph text using Rubik. It's clean, readable, and pairs beautifully with the Playfair Display headings. The contrast between the geometric sans-serif and elegant serif creates visual interest while maintaining excellent readability.
+            This is regular paragraph text using Rubik. It&apos;s clean, readable, and pairs beautifully with the Playfair Display headings. The contrast between the geometric sans-serif and elegant serif creates visual interest while maintaining excellent readability.
           </p>
           <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>
             This is smaller text in muted color, perfect for captions or secondary information.

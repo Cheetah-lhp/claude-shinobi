@@ -1,49 +1,32 @@
-"use client";
+import { useEffect, useState } from 'react'
 
-import { useState, useEffect } from 'react';
+type Theme = 'light' | 'dark'
 
-type Theme = 'light' | 'dark';
+const STORAGE_KEY = 'theme'
 
-interface UseThemeReturn {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
+function getInitialTheme(): Theme {
+  if (typeof window === 'undefined') return 'light'
+
+  const stored = localStorage.getItem(STORAGE_KEY) as Theme | null
+  if (stored === 'light' || stored === 'dark') return stored
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-export function useTheme(): UseThemeReturn {
-  const [theme, setThemeState] = useState<Theme>('light');
+export function useTheme() {
+  const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
-    const stored = localStorage.getItem('theme') as Theme | null;
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initialTheme = stored || (systemPrefersDark ? 'dark' : 'light');
-    
-    setThemeState(initialTheme);
-    applyTheme(initialTheme);
-  }, []);
-
-  const applyTheme = (newTheme: Theme) => {
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
+    const root = document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
     } else {
-      document.documentElement.classList.remove('dark');
+      root.classList.remove('dark')
     }
-  };
+    localStorage.setItem(STORAGE_KEY, theme)
+  }, [theme])
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem('theme', newTheme);
-    applyTheme(newTheme);
-  };
+  const toggleTheme = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
 
-  const toggleTheme = () => {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-  };
-
-  return {
-    theme,
-    setTheme,
-    toggleTheme,
-  };
+  return { theme, toggleTheme }
 }
