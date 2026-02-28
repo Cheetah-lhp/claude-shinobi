@@ -1,3 +1,5 @@
+https://www.youtube.com/playlist?list=PL4cUxeGkcC9g4YJeBqChhFJwKQ9TRiivY
+
 dùng mcp của context7 và playwright để connect tới out source như browser
 (mcp có thể hiểu như 1 cái ống dẫn dữ liệu, context7 và playwright nguồn dữ liệu bên kia ống dẫn)
 khác nhau:
