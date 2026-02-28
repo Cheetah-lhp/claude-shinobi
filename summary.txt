@@ -1,0 +1,23 @@
+dùng mcp của context7 và playwright để connect tới out source như browser
+(mcp có thể hiểu như 1 cái ống dẫn dữ liệu, context7 và playwright nguồn dữ liệu bên kia ống dẫn)
+khác nhau:
+context7: Search Engine/Indexer: lấy thông tin nhanh, đọc hiểu, tìm kiếm, tra cứu thonong tin TĨNH
+playwright: browser automation tool: Mở một trình duyệt thật (Chromium), truy cập URL, đợi load JS, và tương tác với trang web.Vượt qua các trang web yêu cầu JavaScript, tương tác (click, điền form), chụp ảnh màn hình trang web.
+https://github.com/upstash/context7/blob/master/i18n/README.vi.md
+https://github.com/microsoft/playwright-mcp
+check đã connect chưa 
+terminal -> claude -> /mcp -> exp: open a browser and nagivate to translate.google.com and give      
+  a summary of the site  -> translate "hello world" to French
+
+
+
+sub-agents:
+/agents -> create new agents -> give decripstion to what agent should be -> exp: 
+Expert UI & UX engineer who reviews the UI & UX of React components in a
+browser using Playwright, takes screenshots, then offers feedback on how to
+improve the component in terms of visual design, user experience and
+accessibility (check for exiting in folder claude/agents or /agents in terminal)
+
+sử dụng bằng cách thêm vào trong command của claude
+- **Invoke the ui-ux-reviewer subagent** to review your work and implement suggestions where needed
+- Iterate on the review process when needed
